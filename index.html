@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Jaishil Trivedi — Data Scientist</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Mono:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #F7F5F2;
+    --bg2: #EEEAE4;
+    --ink: #1A1916;
+    --ink2: #5A574F;
+    --ink3: #9A9690;
+    --accent: #2A5C8A;
+    --accent2: #C4873A;
+    --border: #D8D4CC;
+    --white: #FFFFFF;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 48px;
+    background: rgba(247,245,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 600;
+    color: var(--ink); text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-size: 13px; font-weight: 400; color: var(--ink2);
+    text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 48px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    max-width: 1100px; margin: 0 auto; width: 100%;
+    align-items: center;
+  }
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-label::before { content: ''; display: block; width: 32px; height: 1px; background: var(--accent); }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 6vw, 84px);
+    font-weight: 300; line-height: 1.05;
+    color: var(--ink); margin-bottom: 24px;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .hero-desc {
+    font-size: 15px; color: var(--ink2); line-height: 1.8;
+    max-width: 420px; margin-bottom: 36px;
+  }
+  .hero-cta {
+    display: flex; gap: 14px; flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 26px;
+    background: var(--ink); color: var(--white);
+    font-size: 13px; font-weight: 500; letter-spacing: 0.04em;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 26px;
+    background: transparent; color: var(--ink);
+    font-size: 13px; font-weight: 500; letter-spacing: 0.04em;
+    text-decoration: none; border: 1px solid var(--border); cursor: pointer;
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+  .hero-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    align-self: start; margin-top: 40px;
+  }
+  .stat-box {
+    background: var(--white); padding: 28px 24px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px; font-weight: 300; line-height: 1;
+    color: var(--ink);
+  }
+  .stat-num span { font-size: 22px; color: var(--accent); }
+  .stat-label { font-size: 11px; color: var(--ink3); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* ── SECTIONS ── */
+  section { padding: 96px 48px; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent3); color: var(--ink3);
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 14px;
+  }
+  .section-tag::before { content: ''; display: block; width: 24px; height: 1px; background: var(--ink3); }
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(34px, 4vw, 52px); font-weight: 300;
+    color: var(--ink); margin-bottom: 48px; line-height: 1.1;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; align-items: start; }
+  .about-left {}
+  .about-info { margin-top: 32px; display: flex; flex-direction: column; gap: 16px; }
+  .info-row { display: flex; flex-direction: column; gap: 3px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+  .info-key { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink3); font-family: 'DM Mono', monospace; }
+  .info-val { font-size: 14px; color: var(--ink); }
+  .info-val a { color: var(--accent); text-decoration: none; }
+  .info-val a:hover { text-decoration: underline; }
+  .about-text { font-size: 16px; line-height: 1.9; color: var(--ink2); }
+  .about-text p + p { margin-top: 18px; }
+  .edu-card {
+    margin-top: 32px; padding: 24px;
+    background: var(--bg); border: 1px solid var(--border);
+  }
+  .edu-title { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+  .edu-sub { font-size: 13px; color: var(--ink2); }
+  .edu-meta { margin-top: 8px; display: flex; gap: 16px; flex-wrap: wrap; }
+  .edu-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; color: var(--accent);
+    background: rgba(42,92,138,0.08);
+    padding: 3px 10px; border-radius: 2px;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--bg); }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--border); border: 1px solid var(--border); }
+  .skill-group { background: var(--white); padding: 28px 24px; }
+  .skill-group-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 16px;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-tag {
+    font-size: 12px; color: var(--ink2);
+    background: var(--bg); border: 1px solid var(--border);
+    padding: 4px 10px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .skill-tag:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--white); }
+  .projects-list { display: flex; flex-direction: column; gap: 2px; border: 1px solid var(--border); }
+  .project-item {
+    display: grid; grid-template-columns: 56px 1fr auto;
+    align-items: start; gap: 24px;
+    padding: 28px 28px;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+    cursor: default;
+  }
+  .project-item:last-child { border-bottom: none; }
+  .project-item:hover { background: var(--bg); }
+  .project-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 300; color: var(--border);
+    line-height: 1; padding-top: 4px;
+  }
+  .project-body {}
+  .project-title { font-size: 16px; font-weight: 500; color: var(--ink); margin-bottom: 6px; }
+  .project-desc { font-size: 13px; color: var(--ink2); line-height: 1.7; }
+  .project-metric {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px; color: var(--accent2);
+    white-space: nowrap; padding-top: 4px;
+    font-weight: 400;
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--bg); }
+  .exp-list { display: flex; flex-direction: column; gap: 2px; }
+  .exp-item {
+    background: var(--white); border: 1px solid var(--border);
+    padding: 32px 28px;
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 16px; align-items: start;
+  }
+  .exp-role { font-size: 17px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+  .exp-company { font-size: 13px; color: var(--accent); margin-bottom: 10px; }
+  .exp-desc { font-size: 13px; color: var(--ink2); line-height: 1.75; }
+  .exp-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; color: var(--ink3);
+    letter-spacing: 0.06em; text-align: right;
+    white-space: nowrap;
+  }
+  .exp-badge {
+    display: inline-block; margin-top: 8px;
+    font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 3px 10px; border: 1px solid var(--border);
+    color: var(--ink3);
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--ink); color: var(--white); }
+  #contact h2 { color: var(--white); }
+  #contact .section-tag { color: rgba(255,255,255,0.4); }
+  #contact .section-tag::before { background: rgba(255,255,255,0.3); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .contact-desc { font-size: 16px; color: rgba(255,255,255,0.6); line-height: 1.8; margin-bottom: 32px; }
+  .contact-links { display: flex; flex-direction: column; gap: 12px; }
+  .contact-link {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 20px;
+    border: 1px solid rgba(255,255,255,0.12);
+    text-decoration: none; color: rgba(255,255,255,0.8);
+    font-size: 14px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .contact-link:hover { border-color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.05); }
+  .contact-link-icon { font-size: 18px; opacity: 0.6; }
+  .contact-link-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.4); display: block; margin-bottom: 2px; font-family: 'DM Mono', monospace; }
+  .contact-link-val { font-size: 14px; }
+  .contact-right { padding-top: 8px; }
+  .availability {
+    padding: 28px;
+    border: 1px solid rgba(255,255,255,0.12);
+    margin-bottom: 24px;
+  }
+  .avail-dot { display: inline-block; width: 8px; height: 8px; background: #4CAF7D; border-radius: 50%; margin-right: 8px; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  .avail-text { font-size: 13px; color: rgba(255,255,255,0.7); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 24px 48px;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; color: var(--ink3);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    #hero, section { padding: 80px 20px; }
+    .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .project-item { grid-template-columns: 1fr; }
+    .project-num { display: none; }
+    .exp-item { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">JT</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid">
+    <div class="fade-up">
+      <div class="hero-label">Data Scientist & AI Engineer</div>
+      <h1>Jaishil<br><em>Trivedi</em></h1>
+      <p class="hero-desc">Turning complex data into clear decisions. Specialising in machine learning, predictive modelling, and AI-driven solutions.</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn-primary">View Projects →</a>
+        <a href="#contact" class="btn-outline">Get in Touch</a>
+      </div>
+    </div>
+    <div class="fade-up" style="transition-delay:0.15s">
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-num">5<span>+</span></div>
+          <div class="stat-label">ML Projects</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">98<span>%</span></div>
+          <div class="stat-label">Best Accuracy</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">2<span>+</span></div>
+          <div class="stat-label">Internships</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">149<span>K+</span></div>
+          <div class="stat-label">Records Modelled</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="fade-up">
+        <div class="section-tag">About Me</div>
+        <h2>Who I am</h2>
+        <div class="about-info">
+          <div class="info-row">
+            <span class="info-key">Location</span>
+            <span class="info-val">Ahmedabad, India</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Email</span>
+            <span class="info-val"><a href="mailto:jaishiltrivedi403@gmail.com">jaishiltrivedi403@gmail.com</a></span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Phone</span>
+            <span class="info-val">+91 83201 84568</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">LinkedIn</span>
+            <span class="info-val"><a href="https://linkedin.com/in/jaishil-trivedi-a57120373" target="_blank">jaishil-trivedi-a57120373</a></span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">GitHub</span>
+            <span class="info-val"><a href="https://github.com/jaishiltrivedi403-eng" target="_blank">jaishiltrivedi403-eng</a></span>
+          </div>
+        </div>
+        <div class="edu-card" style="margin-top:28px">
+          <div class="edu-title">B.E. — Information Technology</div>
+          <div class="edu-sub">Gandhinagar Institute of Technology (GTU)</div>
+          <div class="edu-meta">
+            <span class="edu-badge">2021 – 2025</span>
+            <span class="edu-badge">CGPA: 7.54</span>
+          </div>
+        </div>
+      </div>
+      <div class="fade-up" style="transition-delay:0.1s">
+        <div class="about-text">
+          <p>I am a Data Science graduate with hands-on experience in machine learning, predictive modelling, and feature engineering. I have a strong foundation in Python, SQL, and statistics, with practical exposure to model evaluation and cross-validation techniques.</p>
+          <p>My work spans the full analytical pipeline — from raw data cleaning and exploratory analysis to deploying production-ready models. I am comfortable with deep learning concepts including neural networks, NLP, and computer vision, and I am passionate about solving real-world business problems using data-driven and AI-based approaches.</p>
+          <p>With internship experience at both a technology consultancy and a specialised AI firm, I bring a balance of academic rigour and applied problem-solving to every project I work on.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-tag fade-up">Technical Skills</div>
+    <h2 class="fade-up">What I work with</h2>
+    <div class="skills-grid fade-up">
+      <div class="skill-group">
+        <div class="skill-group-title">Programming & Databases</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">Excel</span>
+          <span class="skill-tag">Git</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Libraries & Tools</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Pandas</span>
+          <span class="skill-tag">NumPy</span>
+          <span class="skill-tag">Scikit-learn</span>
+          <span class="skill-tag">Matplotlib</span>
+          <span class="skill-tag">Seaborn</span>
+          <span class="skill-tag">Jupyter</span>
+          <span class="skill-tag">Power BI</span>
+          <span class="skill-tag">Tableau</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Machine Learning</div>
+        <div class="skill-tags">
+          <span class="skill-tag">XGBoost</span>
+          <span class="skill-tag">LightGBM</span>
+          <span class="skill-tag">Gradient Boosting</span>
+          <span class="skill-tag">Classification</span>
+          <span class="skill-tag">Regression</span>
+          <span class="skill-tag">ROC-AUC</span>
+          <span class="skill-tag">Cross-Validation</span>
+          <span class="skill-tag">Feature Engineering</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Deep Learning & NLP</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Neural Networks</span>
+          <span class="skill-tag">Basic CNN</span>
+          <span class="skill-tag">TF-IDF</span>
+          <span class="skill-tag">Text Classification</span>
+          <span class="skill-tag">NLP</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Analytics & Other</div>
+        <div class="skill-tags">
+          <span class="skill-tag">EDA</span>
+          <span class="skill-tag">Data Cleaning</span>
+          <span class="skill-tag">Statistics</span>
+          <span class="skill-tag">Prompt Engineering</span>
+          <span class="skill-tag">Pickle</span>
+          <span class="skill-tag">Hyperparameter Tuning</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Visualisation</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Power BI</span>
+          <span class="skill-tag">Tableau</span>
+          <span class="skill-tag">Matplotlib</span>
+          <span class="skill-tag">Seaborn</span>
+          <span class="skill-tag">Excel Charts</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-tag fade-up">Work</div>
+    <h2 class="fade-up">Selected Projects</h2>
+    <div class="projects-list fade-up">
+      <div class="project-item">
+        <div class="project-num">01</div>
+        <div class="project-body">
+          <div class="project-title">Home Loan Default Prediction</div>
+          <div class="project-desc">Predicted home loan defaults using XGBoost across 4 classifiers. Performed feature engineering and model evaluation with cross-validation. Final model persisted via Pickle for deployment.</div>
+        </div>
+        <div class="project-metric">Highest ROC-AUC</div>
+      </div>
+      <div class="project-item">
+        <div class="project-num">02</div>
+        <div class="project-body">
+          <div class="project-title">Skin Disease Classification</div>
+          <div class="project-desc">Classified 6 skin diseases using XGBoost and 4 ML classifiers on a dermatology dataset. Applied EDA, feature selection, and rigorous evaluation to achieve top classification performance.</div>
+        </div>
+        <div class="project-metric">98% Accuracy</div>
+      </div>
+      <div class="project-item">
+        <div class="project-num">03</div>
+        <div class="project-body">
+          <div class="project-title">Bike Rental Demand Prediction</div>
+          <div class="project-desc">Predicted hourly bike rental demand using XGBoost on 17,000+ records. Incorporated temporal features (hour, day, season) and weather variables for robust demand forecasting.</div>
+        </div>
+        <div class="project-metric">R² = 0.9481</div>
+      </div>
+      <div class="project-item">
+        <div class="project-num">04</div>
+        <div class="project-body">
+          <div class="project-title">Texas Salary Prediction</div>
+          <div class="project-desc">Built a salary prediction model on 149,000+ Texas public employee records. Applied Gradient Boosting with hyperparameter tuning to achieve high explained variance across a large-scale dataset.</div>
+        </div>
+        <div class="project-metric">R² = 0.90</div>
+      </div>
+      <div class="project-item">
+        <div class="project-num">05</div>
+        <div class="project-body">
+          <div class="project-title">Bank Credit Score Prediction</div>
+          <div class="project-desc">Built a credit risk model using MySQL for data management and LightGBM for modelling. Achieved a Gini score surpassing the industry benchmark of 37.9, demonstrating strong risk discrimination capability.</div>
+        </div>
+        <div class="project-metric">Gini &gt; 37.9</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-tag fade-up">Career</div>
+    <h2 class="fade-up">Experience</h2>
+    <div class="exp-list fade-up">
+      <div class="exp-item">
+        <div>
+          <div class="exp-role">Data Science & AI Consultant</div>
+          <div class="exp-company">Rubixe</div>
+          <div class="exp-desc">Worked on POC projects and client assignments in Data Science and AI, bridging theory with real-world problem solving. Contributed to end-to-end solution delivery across multiple domains.</div>
+          <span class="exp-badge">Consultancy</span>
+        </div>
+        <div class="exp-date">Jul 2025<br>– Feb 2026</div>
+      </div>
+      <div class="exp-item">
+        <div>
+          <div class="exp-role">Data Analysis Intern</div>
+          <div class="exp-company">PRP Technologies</div>
+          <div class="exp-desc">Completed a 3-month Data Science internship, contributing positively to assigned analytical tasks within a professional technology environment.</div>
+          <span class="exp-badge">Internship</span>
+        </div>
+        <div class="exp-date">Jan 2025<br>– Apr 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="fade-up">
+        <div class="section-tag">Contact</div>
+        <h2>Let's connect</h2>
+        <p class="contact-desc">Open to full-time data analyst and data science roles. Feel free to reach out via email or LinkedIn.</p>
+        <div class="contact-links">
+          <a href="mailto:jaishiltrivedi403@gmail.com" class="contact-link">
+            <span class="contact-link-icon">✉</span>
+            <div>
+              <span class="contact-link-label">Email</span>
+              <span class="contact-link-val">jaishiltrivedi403@gmail.com</span>
+            </div>
+          </a>
+          <a href="https://linkedin.com/in/jaishil-trivedi-a57120373" target="_blank" class="contact-link">
+            <span class="contact-link-icon">in</span>
+            <div>
+              <span class="contact-link-label">LinkedIn</span>
+              <span class="contact-link-val">jaishil-trivedi-a57120373</span>
+            </div>
+          </a>
+          <a href="https://github.com/jaishiltrivedi403-eng" target="_blank" class="contact-link">
+            <span class="contact-link-icon">⌥</span>
+            <div>
+              <span class="contact-link-label">GitHub</span>
+              <span class="contact-link-val">jaishiltrivedi403-eng</span>
+            </div>
+          </a>
+          <a href="tel:+918320184568" class="contact-link">
+            <span class="contact-link-icon">☎</span>
+            <div>
+              <span class="contact-link-label">Phone</span>
+              <span class="contact-link-val">+91 83201 84568</span>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="fade-up" style="transition-delay:0.1s">
+        <div class="availability">
+          <div style="margin-bottom:10px"><span class="avail-dot"></span><span class="avail-text" style="font-size:13px;font-weight:500;color:rgba(255,255,255,0.9)">Available for opportunities</span></div>
+          <div class="avail-text" style="font-size:13px;">Currently open to full-time Data Analyst and Data Scientist roles in India or remote.</div>
+        </div>
+        <div style="padding:28px;border:1px solid rgba(255,255,255,0.12);">
+          <div style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.4);font-family:'DM Mono',monospace;margin-bottom:16px;">Location preference</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <span style="font-size:12px;padding:5px 14px;border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);">Ahmedabad</span>
+            <span style="font-size:12px;padding:5px 14px;border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);">Pune</span>
+            <span style="font-size:12px;padding:5px 14px;border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);">Bangalore</span>
+            <span style="font-size:12px;padding:5px 14px;border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);">Mumbai</span>
+            <span style="font-size:12px;padding:5px 14px;border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);">Remote</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Trivedi Jaishil Ketanbhai</span>
+  <span>Data Scientist · Ahmedabad, India</span>
+</footer>
+
+<script>
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
